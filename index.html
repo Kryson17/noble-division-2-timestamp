@@ -1,71 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Noble Division 2 Timestamp Generator</title>
+
+<style>
+:root{
+    --bg:#050914;
+    --bg2:#080d1c;
+    --navy:#0c1428;
+    --navy2:#101a31;
+    --navy3:#141d35;
+    --blue:#287cff;
+    --cyan:#29d8ff;
+    --purple:#7c3cff;
+    --purple2:#a64cff;
+    --pink:#ec3eaa;
+    --gold:#ffd24a;
+    --white:#f5f7ff;
+    --text:#dce2f4;
+    --muted:#8d98b2;
+    --border:rgba(107,130,180,.27);
+    --border-light:rgba(85,157,255,.34);
+    --shadow:0 24px 70px rgba(0,0,0,.48);
+}
+
+*{box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--white);
+    background:
+        radial-gradient(circle at 10% 0%,rgba(42,74,150,.16),transparent 32%),
+        radial-gradient(circle at 90% 0%,rgba(104,36,146,.13),transparent 28%),
+        linear-gradient(145deg,#040711 0%,#071022 52%,#0a0c1d 100%);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 75% 35%,rgba(124,60,255,.055),transparent 28%),
+        radial-gradient(circle at 20% 75%,rgba(41,216,255,.035),transparent 25%);
+}
+
+.app{
+    width:min(1480px,94%);
+    margin:0 auto;
+    padding:18px 0 35px;
+    position:relative;
+    z-index:1;
+}
+
+.header{
+    position:relative;
+    overflow:hidden;
+    padding:25px 30px;
+    border-radius:24px;
+    border:1px solid rgba(91,116,168,.36);
+    background:linear-gradient(110deg,rgba(17,28,53,.96),rgba(17,20,40,.96));
+    box-shadow:var(--shadow);
+}
+
+.header::before{
+    content:"";
+    position:absolute;
+    width:430px;
+    height:220px;
+    right:-160px;
+    top:-150px;
+    background:radial-gradient(circle,rgba(124,60,255,.20),transparent 68%);
+    pointer-events:none;
+}
+
+.header::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:180px;
+    left:-150px;
+    bottom:-150px;
+    background:radial-gradient(circle,rgba(41,216,255,.08),transparent 68%);
+    pointer-events:none;
+}
+
+.logo{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:.6px;
+}
+
+.logo-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    box-shadow:0 0 14px rgba(41,216,255,.55);
+}
+
+h1{
+    position:relative;
+    z-index:1;
+    margin:10px 0 6px;
+    font-size:clamp(31px,4vw,52px);
+    line-height:1;
+    letter-spacing:-2px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#ffffff 0%,#7fdfff 25%,#9b65ff 65%,#e75eb9 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    position:relative;
+    z-index:1;
+    color:#98a4be;
+    font-size:13px;
+}
+
+.main-grid{
+    display:grid;
+    grid-template-columns:275px minmax(430px,1fr) minmax(390px,1fr);
+    gap:15px;
+    margin-top:15px;
+    align-items:start;
+}
+
+.panel{
+    position:relative;
+    border-radius:21px;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,rgba(15,24,46,.97),rgba(9,14,29,.97));
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.panel.purple{
+    background:linear-gradient(145deg,rgba(35,22,65,.94),rgba(10,14,29,.98));
+    border-color:rgba(126,76,220,.34);
+}
+
+.panel-header{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:17px 18px 12px;
+    font-size:11px;
+    font-weight:950;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#e4e8f6;
+}
+
+.panel-header::before{
+    content:"";
+    width:7px;
+    height:7px;
+    flex:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff668e,#65e4ff);
+    box-shadow:0 0 11px rgba(255,91,164,.75);
+}
+
+.panel-body{padding:0 13px 15px;}
+
+.section-name{
+    margin:9px 4px 8px;
+    color:#74819e;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+}
+
+.schedule-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.schedule-card{min-height:84px;}
+
+.session-list{display:grid;gap:7px;}
+
+.card{
+    position:relative;
+    width:100%;
+    border:1px solid rgba(93,113,157,.25);
+    border-radius:14px;
+    background:linear-gradient(145deg,rgba(17,27,51,.96),rgba(11,17,34,.96));
+    color:var(--white);
+    padding:11px;
+    text-align:left;
+    cursor:pointer;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+    border-color:rgba(41,216,255,.48);
+    box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 16px rgba(41,216,255,.045);
+}
+
+.card.active{
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(255,210,74,.10),0 12px 28px rgba(0,0,0,.35);
+}
+
+.card.active::after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    right:0;
+    width:3px;
+    background:var(--gold);
+    box-shadow:0 0 12px rgba(255,210,74,.55);
+}
+
+.card-icon{
+    width:27px;
+    height:27px;
+    display:grid;
+    place-items:center;
+    float:left;
+    margin:0 8px 0 0;
+    border-radius:8px;
+    background:linear-gradient(135deg,rgba(45,104,205,.28),rgba(118,51,213,.30));
+    border:1px solid rgba(107,139,210,.25);
+    font-size:13px;
+}
+
+.card strong{
+    display:block;
+    padding-top:1px;
+    font-size:11px;
+    font-weight:850;
+}
+
+.card small{
+    display:block;
+    margin-top:3px;
+    color:#7f8ba7;
+    font-size:8.5px;
+    line-height:1.35;
+}
+
+.schedule-card small{
+    clear:both;
+    padding-top:7px;
+}
+
+.schedule-preview{
+    display:none;
+    margin:9px 0 10px;
+    padding:12px;
+    border-radius:13px;
+    background:rgba(5,9,20,.78);
+    border:1px solid rgba(83,119,193,.24);
+}
+
+.schedule-preview.visible{display:block;}
+
+.schedule-preview-title{
+    margin-bottom:7px;
+    color:#e5e9f7;
+    font-size:10px;
+    font-weight:900;
+}
+
+.schedule-preview-text{
+    color:#aab4cb;
+    white-space:pre-wrap;
+    font:9px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+.schedule-preview .copy{margin-top:10px;}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:0 18px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:6px;
+    color:#7f8aa4;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.field input{
+    width:100%;
+    height:40px;
+    border-radius:11px;
+    border:1px solid rgba(94,115,158,.29);
+    background:#070c19;
+    color:#fff;
+    outline:none;
+    padding:0 12px;
+    font-size:12px;
+    transition:.18s;
+}
+
+.field input:focus{
+    border-color:var(--cyan);
+    box-shadow:0 0 0 3px rgba(41,216,255,.07);
+}
+
+.quick-section{margin:16px 18px 0;}
+
+.quick-title{
+    margin-bottom:8px;
+    color:#7f8aa4;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+}
+
+.quick-button{
+    min-height:36px;
+    border-radius:10px;
+    border:1px solid rgba(91,111,154,.28);
+    background:linear-gradient(145deg,#17213a,#0c1326);
+    color:#d9deed;
+    cursor:pointer;
+    font-size:10px;
+    font-weight:800;
+    transition:.18s;
+}
+
+.quick-button:hover{border-color:rgba(41,216,255,.55);}
+
+.quick-button.active{
+    border-color:var(--gold);
+    color:#fff;
+    background:linear-gradient(145deg,rgba(83,61,35,.95),rgba(45,30,42,.95));
+    box-shadow:0 0 0 2px rgba(255,210,74,.07);
+}
+
+.custom-time{margin-top:8px;}
+
+.selected-session{
+    margin:15px 18px 0;
+    padding:11px 13px;
+    border-radius:12px;
+    background:rgba(7,11,24,.75);
+    border:1px solid rgba(86,111,164,.25);
+}
+
+.selected-session-label{
+    color:#78859f;
+    font-size:8px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.selected-session-name{
+    margin-top:4px;
+    color:#eef2ff;
+    font-size:12px;
+    font-weight:850;
+}
+
+.game-section{margin:14px 18px 0;}
+
+.game-title{
+    margin-bottom:7px;
+    color:#7f8aa4;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.game-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.game-button{
+    min-height:39px;
+    border-radius:11px;
+    border:1px solid rgba(91,111,154,.28);
+    background:linear-gradient(145deg,#17213a,#0c1326);
+    color:#d9deed;
+    cursor:pointer;
+    font-size:10px;
+    font-weight:900;
+    transition:.18s;
+}
+
+.game-button:hover{border-color:var(--cyan);}
+
+.game-button.active{
+    border-color:var(--gold);
+    color:#fff;
+    background:linear-gradient(145deg,rgba(83,61,35,.95),rgba(45,30,42,.95));
+}
+
+.game-button.disabled{
+    opacity:.35;
+    cursor:not-allowed;
+    pointer-events:none;
+}
+
+.first-game{
+    margin:12px 18px 0;
+    padding:10px 12px;
+    border-radius:11px;
+    border:1px solid rgba(86,111,164,.23);
+    background:rgba(6,10,22,.68);
+    color:#8f9ab4;
+    font-size:9px;
+}
+
+.first-game strong{color:#edf2ff;}
+
+.generate{
+    width:calc(100% - 36px);
+    margin:12px 18px 0;
+    min-height:43px;
+    border-radius:12px;
+    border:1px solid rgba(42,125,255,.55);
+    background:linear-gradient(90deg,#236cff,#683cff,#a23ee4);
+    color:#fff;
+    font-size:10px;
+    font-weight:950;
+    letter-spacing:.7px;
+    cursor:pointer;
+    box-shadow:0 9px 27px rgba(67,65,255,.18);
+    transition:.2s;
+}
+
+.generate:hover{
+    transform:translateY(-1px);
+    box-shadow:0 12px 34px rgba(67,65,255,.30);
+}
+
+.status{
+    min-height:14px;
+    padding:8px 18px 0;
+    color:#6fe4b0;
+    font-size:9px;
+}
+
+.message-panel{min-height:100%;}
+
+.message-info{
+    margin:0 14px 10px;
+    padding:11px 13px;
+    border-radius:12px;
+    border:1px solid rgba(132,80,224,.27);
+    background:linear-gradient(120deg,rgba(81,35,125,.27),rgba(19,21,43,.45));
+    color:#a9afd0;
+    font-size:9px;
+    line-height:1.5;
+}
+
+.message-info strong{color:#e8e7ff;}
+
+.message-wrap{padding:0 14px 15px;}
+
+.message-box{
+    min-height:535px;
+    padding:16px;
+    border-radius:15px;
+    border:1px solid rgba(106,91,181,.45);
+    background:#050813;
+    color:#dce2f4;
+    white-space:pre-wrap;
+    overflow:auto;
+    font:11px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    box-shadow:inset 0 0 35px rgba(58,48,126,.06);
+}
+
+.copy{
+    width:100%;
+    min-height:43px;
+    margin-top:9px;
+    border-radius:12px;
+    border:1px solid rgba(124,78,238,.55);
+    background:linear-gradient(90deg,#5130c8,#812db1);
+    color:#fff;
+    font-size:10px;
+    font-weight:950;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.copy:hover{box-shadow:0 0 25px rgba(127,57,255,.22);}
+
+@media(max-width:1180px){
+    .main-grid{grid-template-columns:245px 1fr;}
+    .message-panel{grid-column:1 / -1;}
+    .message-box{min-height:350px;}
+}
+
+@media(max-width:780px){
+    .app{width:95%;}
+    .header{padding:20px;}
+    .main-grid{grid-template-columns:1fr;}
+    .message-panel{grid-column:auto;}
+    .form-grid{grid-template-columns:1fr;}
+    .quick-grid{grid-template-columns:repeat(5,1fr);}
+    .message-box{min-height:400px;}
+}
+
+@media(max-width:470px){
+    .schedule-grid{grid-template-columns:1fr;}
+    .quick-grid{grid-template-columns:repeat(4,1fr);}
+    h1{font-size:31px;}
+    .subtitle{font-size:11px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+    <div class="logo">
+        <span class="logo-dot"></span>
+        NOBLE DIVISION 2
+    </div>
+
+    <h1>
+        Timestamp
+        <span class="gradient">Generator</span>
+    </h1>
+
+    <div class="subtitle">
+        Select a session, choose a registration time, and generate the ready-to-use Discord announcement.
+    </div>
+
+</header>
+
+<main class="main-grid">
+
+<section class="panel">
+
+    <div class="panel-header">
+        Session Schedule
+    </div>
+
+    <div class="panel-body">
+
+        <div class="section-name">Schedule Presets</div>
+
+        <div class="schedule-grid">
+
+            <button type="button" class="card schedule-card" data-schedule="no1" onclick="selectSchedule('no1', this)">
+                <span class="card-icon">🏆</span>
+                <strong>No Hosting — 1 Day</strong>
+                <small>Tournament break</small>
+            </button>
+
+            <button type="button" class="card schedule-card" data-schedule="no2" onclick="selectSchedule('no2', this)">
+                <span class="card-icon">🏆</span>
+                <strong>No Hosting — 2 Days</strong>
+                <small>Tournament break</small>
+            </button>
+
+            <button type="button" class="card schedule-card" data-schedule="weekday" onclick="selectSchedule('weekday', this)">
+                <span class="card-icon">📅</span>
+                <strong>Non-Tournament Weekday</strong>
+                <small>14:00 · 16:00 · 18:00 · 20:00 · 22:00 · 23:30</small>
+            </button>
+
+            <button type="button" class="card schedule-card" data-schedule="weekend" onclick="selectSchedule('weekend', this)">
+                <span class="card-icon">🌙</span>
+                <strong>Non-Tournament Weekend</strong>
+                <small>14:00 · 16:00 · 18:00 · 20:00 · 22:00 · 23:30 · 01:00</small>
+            </button>
+
+        </div>
+
+        <div id="schedulePreview" class="schedule-preview"></div>
+
+        <div class="section-name">Sessions</div>
+
+        <div class="session-list">
+
+            <button type="button" class="card" data-session="solo" onclick="selectSession('solo', this)">
+                <span class="card-icon">👤</span>
+                <strong>Solo</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+            <button type="button" class="card" data-session="solo2" onclick="selectSession('solo2', this)">
+                <span class="card-icon">👤</span>
+                <strong>Solo — Second Lobby</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+            <button type="button" class="card" data-session="duos" onclick="selectSession('duos', this)">
+                <span class="card-icon">👥</span>
+                <strong>Duos</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+            <button type="button" class="card" data-session="duos2" onclick="selectSession('duos2', this)">
+                <span class="card-icon">👥</span>
+                <strong>Duos — Second Lobby</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+            <button type="button" class="card" data-session="reload" onclick="selectSession('reload', this)">
+                <span class="card-icon">♻️</span>
+                <strong>Reload</strong>
+                <small>Reload session</small>
+            </button>
+
+            <button type="button" class="card" data-session="reload2" onclick="selectSession('reload2', this)">
+                <span class="card-icon">♻️</span>
+                <strong>Reload — Second Lobby</strong>
+                <small>Second lobby</small>
+            </button>
+
+            <button type="button" class="card" data-session="trios" onclick="selectSession('trios', this)">
+                <span class="card-icon">👥</span>
+                <strong>Trios</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+            <button type="button" class="card" data-session="trios2" onclick="selectSession('trios2', this)">
+                <span class="card-icon">👥</span>
+                <strong>Trios — Second Lobby</strong>
+                <small>2 Games / 3 Games</small>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="panel purple">
+
+    <div class="panel-header">Setup</div>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date">
+        </div>
+
+        <div class="field">
+            <label for="host">Host of Session</label>
+            <input id="host" type="text" inputmode="numeric" placeholder="Discord User ID">
+        </div>
+
+    </div>
+
+    <div class="quick-section">
+
+        <div class="quick-title">Registration Opens</div>
+
+        <div id="quickGrid" class="quick-grid"></div>
+
+        <div class="field custom-time">
+            <label for="customTime">Custom Time</label>
+            <input id="customTime" type="time">
+        </div>
+
+    </div>
+
+    <div class="selected-session">
+        <div class="selected-session-label">Selected Session</div>
+        <div id="selectedSession" class="selected-session-name">No session selected</div>
+    </div>
+
+    <div class="game-section">
+
+        <div class="game-title">Games</div>
+
+        <div class="game-buttons">
+
+            <button type="button" id="games2" class="game-button" onclick="setGames(2)">
+                2 Games
+            </button>
+
+            <button type="button" id="games3" class="game-button active" onclick="setGames(3)">
+                3 Games
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="first-game">
+        First Game Commences:
+        <strong id="firstGame">—</strong>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <button type="button" class="generate" onclick="generateAnnouncement()">
+        GENERATE ANNOUNCEMENT
+    </button>
+
+</section>
+
+<section class="panel message-panel">
+
+    <div class="panel-header">Generated Message</div>
+
+    <div class="message-info">
+        <strong>Announcement Builder</strong><br>
+        Select a session, choose the registration time, and the Discord timestamps are generated automatically.
+    </div>
+
+    <div class="message-wrap">
+
+        <div id="messageBox" class="message-box">Select a session and generate an announcement.</div>
+
+        <button type="button" class="copy" onclick="copyAnnouncement()">
+            COPY ANNOUNCEMENT
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+const SCHEDULE_PRESETS = {
+
+    no1: {
+        name: "No Hosting — 1 Day",
+        text:
+`@everyone
+
+**No session schedule today due to a tournament.**
+
+No sessions today — we’re taking a short break while the tournament is on.
+
+We’ll resume hosting tomorrow. Good luck to everyone competing! 🏆`
+    },
+
+    no2: {
+        name: "No Hosting — 2 Days",
+        text:
+`@everyone
+
+**No session schedule today & tomorrow due to a tournament.**
+
+No sessions for the next two days while the tournament is on.
+
+We’ll resume hosting the following day. Good luck to everyone competing! 🏆`
+    },
+
+    weekday: {
+        name: "Non-Tournament Weekday",
+        times: ["14:00","16:00","18:00","20:00","22:00","23:30"]
+    },
+
+    weekend: {
+        name: "Non-Tournament Weekend",
+        times: ["14:00","16:00","18:00","20:00","22:00","23:30","01:00"]
+    }
+
+};
+
+const SESSION_PRESETS = {
+
+    solo: {
+        name: "Solo",
+        type: "solo"
+    },
+
+    solo2: {
+        name: "Solo — Second Lobby",
+        type: "solo2"
+    },
+
+    duos: {
+        name: "Duos",
+        type: "duos"
+    },
+
+    duos2: {
+        name: "Duos — Second Lobby",
+        type: "duos2"
+    },
+
+    reload: {
+        name: "Reload",
+        type: "reload"
+    },
+
+    reload2: {
+        name: "Reload — Second Lobby",
+        type: "reload2"
+    },
+
+    trios: {
+        name: "Trios",
+        type: "trios"
+    },
+
+    trios2: {
+        name: "Trios — Second Lobby",
+        type: "trios2"
+    }
+
+};
+
+let selectedSchedule = null;
+let selectedSession = null;
+let selectedGames = 3;
+let selectedTime = "15:00";
+let currentScheduleText = "";
+
+function pad(number){
+    return String(number).padStart(2,"0");
+}
+
+function getLocalDate(){
+
+    const now = new Date();
+
+    return (
+        now.getFullYear()
+        + "-"
+        + pad(now.getMonth() + 1)
+        + "-"
+        + pad(now.getDate())
+    );
+
+}
+
+function makeDate(dateString,timeString){
+
+    const parts = dateString.split("-").map(Number);
+    const time = timeString.split(":").map(Number);
+
+    return new Date(
+        parts[0],
+        parts[1] - 1,
+        parts[2],
+        time[0],
+        time[1],
+        0,
+        0
+    );
+
+}
+
+function discordTimestamp(date){
+
+    return (
+        "<t:"
+        + Math.floor(date.getTime() / 1000)
+        + ":t>"
+    );
+
+}
+
+function formatTime(date){
+
+    return (
+        pad(date.getHours())
+        + ":"
+        + pad(date.getMinutes())
+    );
+
+}
+
+function createQuickTimes(){
+
+    const container = document.getElementById("quickGrid");
+
+    container.innerHTML = "";
+
+    for(let hour = 14; hour <= 23; hour++){
+
+        const time = pad(hour) + ":00";
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "quick-button";
+        button.textContent = time;
+        button.dataset.time = time;
+
+        button.addEventListener("click",function(){
+            selectTime(time);
+        });
+
+        container.appendChild(button);
+
+    }
+
+}
+
+function selectTime(time){
+
+    selectedTime = time;
+
+    document.getElementById("customTime").value = time;
+
+    document.querySelectorAll(".quick-button").forEach(function(button){
+
+        button.classList.toggle(
+            "active",
+            button.dataset.time === time
+        );
+
+    });
+
+    updateFirstGame();
+
+}
+
+function clearActiveSelections(){
+
+    document.querySelectorAll("[data-session]").forEach(function(card){
+        card.classList.remove("active");
+    });
+
+    document.querySelectorAll("[data-schedule]").forEach(function(card){
+        card.classList.remove("active");
+    });
+
+}
+
+function selectSession(key,element){
+
+    selectedSession = key;
+    selectedSchedule = null;
+    currentScheduleText = "";
+
+    clearActiveSelections();
+
+    element.classList.add("active");
+
+    document.getElementById("schedulePreview").classList.remove("visible");
+
+    const session = SESSION_PRESETS[key];
+
+    document.getElementById("selectedSession").textContent = session.name;
+
+    const reload =
+        session.type === "reload"
+        ||
+        session.type === "reload2";
+
+    document.getElementById("games2").classList.toggle("disabled",reload);
+    document.getElementById("games3").classList.toggle("disabled",reload);
+
+    if(reload){
+
+        selectedGames = 3;
+
+        document.getElementById("games3").classList.add("active");
+        document.getElementById("games2").classList.remove("active");
+
+    }
+
+    updateFirstGame();
+
+    document.getElementById("status").textContent = "";
+
+}
+
+function formatScheduleDate(dateString){
+
+    const parts = dateString.split("-");
+
+    return parts[2] + "-" + parts[1] + "-" + parts[0];
+
+}
+
+function generateScheduleText(preset,dateString){
+
+    if(preset.text){
+        return preset.text;
+    }
+
+    const displayDate = formatScheduleDate(dateString);
+    const baseDate = makeDate(dateString,"00:00");
+
+    let previousDate = null;
+
+    const sessionNames = [
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+    ];
+
+    const sessions = preset.times.map(function(time,index){
+
+        const parts = time.split(":").map(Number);
+        const sessionDate = new Date(baseDate);
+
+        sessionDate.setHours(parts[0],parts[1],0,0);
+
+        if(previousDate && sessionDate <= previousDate){
+            sessionDate.setDate(sessionDate.getDate() + 1);
+        }
+
+        previousDate = sessionDate;
+
+        const timestamp = Math.floor(sessionDate.getTime() / 1000);
+
+        const last = index === preset.times.length - 1;
+
+        const sessionName =
+            sessionNames[index]
+            + " Session"
+            + (last ? " (2 games)" : "");
+
+        return (
+            sessionName
+            + ":\n"
+            + "<:Arrow:1540758164797005876> "
+            + "<t:"
+            + timestamp
+            + ":t>"
+        );
+
+    });
+
+    return (
+`@everyone
+
+<:Div2:1540429559076225094>   **Noble Division 2 Schedule (${displayDate})**   <:Div2:1540429559076225094>
+
+`
+        + sessions.join("\n\n")
+        +
+`
+
+More details are available in <#1541099252149657772>
+
+-# Please note that session times may shift depending on how earlier sessions progress.`
+    );
+
+}
+
+function renderSchedule(){
+
+    if(!selectedSchedule){
+        return;
+    }
+
+    const preset = SCHEDULE_PRESETS[selectedSchedule];
+
+    const date = document.getElementById("date").value;
+
+    if(!date){
+        return;
+    }
+
+    currentScheduleText = generateScheduleText(preset,date);
+
+    const preview = document.getElementById("schedulePreview");
+
+    preview.innerHTML =
+        `
+        <div class="schedule-preview-title">
+            ${preset.name}
+        </div>
+
+        <div class="schedule-preview-text">${escapeHtml(currentScheduleText)}</div>
+
+        <button type="button" class="copy" onclick="copySchedule()">
+            COPY SCHEDULE
+        </button>
+        `;
+
+    preview.classList.add("visible");
+
+}
+
+function selectSchedule(key,element){
+
+    selectedSchedule = key;
+    selectedSession = null;
+
+    clearActiveSelections();
+
+    element.classList.add("active");
+
+    document.getElementById("selectedSession").textContent = "No session selected";
+
+    renderSchedule();
+
+    document.getElementById("status").textContent = "Schedule preset selected.";
+
+}
+
+function setGames(number){
+
+    if(!selectedSession){
+        return;
+    }
+
+    const type = SESSION_PRESETS[selectedSession].type;
+
+    if(type === "reload" || type === "reload2"){
+        return;
+    }
+
+    selectedGames = number;
+
+    document.getElementById("games2").classList.toggle("active",number === 2);
+    document.getElementById("games3").classList.toggle("active",number === 3);
+
+    updateFirstGame();
+
+}
+
+function updateFirstGame(){
+
+    const date = document.getElementById("date").value;
+
+    if(!date || !selectedTime){
+
+        document.getElementById("firstGame").textContent = "—";
+        return;
+
+    }
+
+    const registration = makeDate(date,selectedTime);
+
+    const firstGame = new Date(
+        registration.getTime() + 15 * 60 * 1000
+    );
+
+    document.getElementById("firstGame").textContent =
+        formatTime(firstGame)
+        + " · "
+        + discordTimestamp(firstGame);
+
+}
+
+function getHostMention(){
+
+    const value = document.getElementById("host").value.trim();
+
+    if(!value){
+        return "<@user>";
+    }
+
+    return "<@" + value + ">";
+
+}
+
 function generateAnnouncement(){
 
     if(!selectedSession){
 
-        document.getElementById(
-            "status"
-        ).textContent =
+        document.getElementById("status").textContent =
             "Select one of the 8 Sessions first.";
 
         return;
 
     }
 
-    const date =
-        document.getElementById(
-            "date"
-        ).value;
+    const date = document.getElementById("date").value;
 
     if(!date){
 
-        document.getElementById(
-            "status"
-        ).textContent =
+        document.getElementById("status").textContent =
             "Choose a date first.";
 
         return;
 
     }
 
-    const session =
-        SESSION_PRESETS[
-            selectedSession
-        ];
+    const session = SESSION_PRESETS[selectedSession];
 
-    const registration =
-        makeDate(
-            date,
-            selectedTime
-        );
+    const registration = makeDate(date,selectedTime);
 
-    const firstGame =
-        new Date(
-            registration.getTime()
-            +
-            15 * 60 * 1000
-        );
+    const firstGame = new Date(
+        registration.getTime() + 15 * 60 * 1000
+    );
 
-    const registrationTimestamp =
-        discordTimestamp(
-            registration
-        );
-
-    const firstGameTimestamp =
-        discordTimestamp(
-            firstGame
-        );
-
-    const dynamicHost =
-        getHostMention();
+    const registrationTimestamp = discordTimestamp(registration);
+    const firstGameTimestamp = discordTimestamp(firstGame);
+    const dynamicHost = getHostMention();
 
     let message = "";
 
     // SOLOS
-    if(
-        session.type === "solo"
-        ||
-        session.type === "solo2"
-    ){
+    if(session.type === "solo" || session.type === "solo2"){
 
         if(session.type === "solo"){
 
@@ -110,11 +1272,7 @@ Required at least **100+ Reacts** for 1 lobby and **200+ Reacts** for a 3rd lobb
     }
 
     // DUOS
-    else if(
-        session.type === "duos"
-        ||
-        session.type === "duos2"
-    ){
+    else if(session.type === "duos" || session.type === "duos2"){
 
         if(session.type === "duos"){
 
@@ -155,11 +1313,7 @@ Required at least **45+ Reacts** (1 per duo).`;
     }
 
     // RELOAD
-    else if(
-        session.type === "reload"
-        ||
-        session.type === "reload2"
-    ){
+    else if(session.type === "reload" || session.type === "reload2"){
 
         if(session.type === "reload"){
 
@@ -200,11 +1354,7 @@ Required at least **25+ Reacts** (1 per duo).`;
     }
 
     // TRIOS
-    else if(
-        session.type === "trios"
-        ||
-        session.type === "trios2"
-    ){
+    else if(session.type === "trios" || session.type === "trios2"){
 
         if(session.type === "trios"){
 
@@ -246,14 +1396,128 @@ Required at least **30+ Reacts** for 1 lobby and **60+ Reacts** for a 3rd lobby 
 
     }
 
-    document.getElementById(
-        "messageBox"
-    ).textContent =
-        message;
+    document.getElementById("messageBox").textContent = message;
 
-    document.getElementById(
-        "status"
-    ).textContent =
+    document.getElementById("status").textContent =
         "Announcement generated successfully.";
 
 }
+
+async function copyAnnouncement(){
+
+    const text = document.getElementById("messageBox").textContent;
+
+    if(!text || text === "Select a session and generate an announcement."){
+        return;
+    }
+
+    try{
+
+        await navigator.clipboard.writeText(text);
+
+    } catch(error){
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+        document.execCommand("copy");
+
+        textarea.remove();
+
+    }
+
+    document.getElementById("status").textContent =
+        "Announcement copied to clipboard.";
+
+}
+
+async function copySchedule(){
+
+    if(!currentScheduleText){
+        return;
+    }
+
+    try{
+
+        await navigator.clipboard.writeText(currentScheduleText);
+
+    } catch(error){
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = currentScheduleText;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+        document.execCommand("copy");
+
+        textarea.remove();
+
+    }
+
+    document.getElementById("status").textContent =
+        "Schedule copied to clipboard.";
+
+}
+
+function escapeHtml(value){
+
+    return String(value).replace(/[&<>"']/g,function(character){
+
+        const entities = {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+createQuickTimes();
+
+document.getElementById("date").value = getLocalDate();
+
+document.getElementById("customTime").value = selectedTime;
+
+selectTime(selectedTime);
+
+document.getElementById("date").addEventListener("change",function(){
+
+    updateFirstGame();
+
+    if(selectedSchedule){
+        renderSchedule();
+    }
+
+});
+
+document.getElementById("customTime").addEventListener("change",function(){
+
+    const value = this.value;
+
+    if(value){
+        selectTime(value);
+    }
+
+});
+
+updateFirstGame();
+
+</script>
+
+</body>
+</html>

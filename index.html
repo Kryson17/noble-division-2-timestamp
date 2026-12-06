@@ -1171,7 +1171,7 @@ function generateAnnouncement(){
     if(!selectedSession){
 
         document.getElementById("status").textContent =
-            "Select one of the 8 Sessions first.";
+            "Select one of the 4 Sessions first.";
 
         return;
 
@@ -1202,94 +1202,8 @@ function generateAnnouncement(){
 
     let message = "";
 
-    // SOLOS
-    if(session.type === "solo" || session.type === "solo2"){
-
-        if(session.type === "solo"){
-
-            message =
-`@everyone 
-
-**Noble Division 2 Practice Session (3 games)**
-
-**Solos **
-
-<:Arrow:1540758164797005876>   Registration opens @ ${registrationTimestamp}
-
-<:Arrow:1540758164797005876>   First Game Commences @ ${firstGameTimestamp}
-
-The host for this session is: ${dynamicHost}, Direct Message them for help.
-
-• Make sure to read <#1539238648799830108>, <#1540412486749130884> & <#1539238649080713247> before the games.
-
-Required at least **100+ Reacts** for 1 lobby and **200+ Reacts** for a 2nd lobby (1 per solo).`;
-
-        } else {
-
-            message =
-`@everyone 
-
-**Noble Division 2 Practice Session (3 games)**
-
-**Solos Second Lobby**
-
-<:Arrow:1540758164797005876>   Registration opens @ ${registrationTimestamp}
-
-<:Arrow:1540758164797005876>   First Game Commences @ ${firstGameTimestamp}
-
-The host for this session is: ${dynamicHost}, Direct Message them for help.
-
-• Make sure to read <#1539238648799830108>, <#1540412486749130884> & <#1539238649080713247> before the games.
-
-Required at least **100+ Reacts** for 1 lobby and **200+ Reacts** for a 3rd lobby (1 per solo).`;
-
-        }
-
-    }
-
-    // DUOS
-    else if(session.type === "duos" || session.type === "duos2"){
-
-        if(session.type === "duos"){
-
-            message =
-`@everyone 
-
-**Noble Division 2 Practice Session (3 games)**
-
-<:Arrow:1540758164797005876>   Registration opens @ ${registrationTimestamp}
-
-<:Arrow:1540758164797005876>   First Game Commences @ ${firstGameTimestamp}
-
-The host for this session is: ${dynamicHost}, Direct Message them for help.
-
-• Make sure to read <#1539238648799830108>, <#1540412486749130884> & <#1539238649080713247> before the games.
-
-Required at least **45+ Reacts** for 1 lobby and **90+ Reacts** for a 2nd lobby (1 per duo).`;
-
-        } else {
-
-            message =
-`@everyone 
-
-**Noble Division 2 Practice Session (3 games)**
-
-**Second Lobby**
-
-<:Arrow:1540758164797005876>   Registration opens @ ${registrationTimestamp}
-
-<:Arrow:1540758164797005876>   First Game Commences @ ${firstGameTimestamp}
-
-• The host for this session is: ${dynamicHost}, Direct Message them for help. 
-
-Required at least **45+ Reacts** (1 per duo).`;
-
-        }
-
-    }
-
     // RELOAD
-    else if(session.type === "reload" || session.type === "reload2"){
+    if(session.type === "reload" || session.type === "reload2"){
 
         if(session.type === "reload"){
 
@@ -1347,7 +1261,7 @@ The host for this session is: ${dynamicHost}, Direct Message them for help.
 
 • Make sure to read <#1539238648799830108>, <#1540412486749130884> & <#1539238649080713247> before the games.
 
-Required at least **30+ Reacts** for 1 lobby and **60+ Reacts** for a 2nd lobby (1 per trio).`;
+Required at least **40+ Reacts** for 1 lobby and **80+ Reacts** for a 2nd lobby (1 per trio).`;
 
         } else {
 
@@ -1366,7 +1280,7 @@ The host for this session is: ${dynamicHost}, Direct Message them for help.
 
 • Make sure to read <#1539238648799830108>, <#1540412486749130884> & <#1539238649080713247> before the games.
 
-Required at least **30+ Reacts** for 1 lobby and **60+ Reacts** for a 3rd lobby (1 per trio).`;
+Required at least **40+ Reacts** for 1 lobby.`;
 
         }
 

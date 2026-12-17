@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,6 @@
 }
 
 *{box-sizing:border-box;}
-
 html{scroll-behavior:smooth;}
 
 body{
@@ -197,7 +197,6 @@ h1{
 }
 
 .schedule-card{min-height:84px;}
-
 .session-list{display:grid;gap:7px;}
 
 .card{
@@ -598,7 +597,7 @@ h1{
             <button type="button" class="card schedule-card" data-schedule="weekday" onclick="selectSchedule('weekday', this)">
                 <span class="card-icon">📅</span>
                 <strong>Non-Tournament Weekday</strong>
-                <small>14:00 · 16:00 · 18:00 · 20:00 · 22:00 · 23:30</small>
+                <small>15:00 · 17:00 · 19:00 · 21:00 · 23:00</small>
             </button>
 
             <button type="button" class="card schedule-card" data-schedule="weekend" onclick="selectSchedule('weekend', this)">
@@ -766,7 +765,7 @@ We’ll resume hosting the following day. Good luck to everyone competing! 🏆`
 
     weekday: {
         name: "Non-Tournament Weekday",
-        times: ["14:00","16:00","18:00","20:00","22:00","23:30"]
+        times: ["15:00","17:00","19:00","21:00","23:00"]
     },
 
     weekend: {
@@ -1246,12 +1245,15 @@ Required at least **25+ Reacts** (1 per duo).`;
     // TRIOS
     else if(session.type === "trios" || session.type === "trios2"){
 
+        // FIX: Use the selected number of games in both announcements.
+        const gameLabel = selectedGames + " games";
+
         if(session.type === "trios"){
 
             message =
 `@everyone 
 
-**Noble Division 2 Trio Practice Session (3 games)**
+**Noble Division 2 Trio Practice Session (${gameLabel})**
 
 <:Arrow:1540758164797005876>   Registration opens @ ${registrationTimestamp}
 
@@ -1268,7 +1270,7 @@ Required at least **40+ Reacts** for 1 lobby and **80+ Reacts** for a 2nd lobby 
             message =
 `@everyone 
 
-**Noble Division 2 Trio Practice Session (3 games)**
+**Noble Division 2 Trio Practice Session (${gameLabel})**
 
 **Second Lobby**
 
